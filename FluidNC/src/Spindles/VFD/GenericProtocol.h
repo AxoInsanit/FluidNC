@@ -33,7 +33,7 @@ namespace Spindles {
             std::string _get_rpm_cmd;
 
             bool use_delay_settings() const override { return _get_rpm_cmd.empty(); }
-            bool safety_polling() const override { return false; }
+            bool safety_polling() const override { return true; }
 
         private:
             std::string _model;  // VFD Model name

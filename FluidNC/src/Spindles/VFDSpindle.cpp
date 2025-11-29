@@ -141,6 +141,16 @@ namespace Spindles {
             const int limit     = 20;  // 20 * 0.5s = 10 sec
             auto      last      = _sync_dev_speed;
 
+            if (_debug > 1) {
+                    log_debug("Axo:\n" << 
+                        " unchanged: " << unchanged << 
+                        "\nlimit: " << limit << 
+                        "\ndev_speed: " << dev_speed << 
+                        "\n_sync_dev_speed: " << _sync_dev_speed << 
+                        "\nminSpeedAllowed: " << minSpeedAllowed <<
+                        " \nmaxSpeedAllowed: " << maxSpeedAllowed);
+                }
+
             while ((_last_override_value == sys.spindle_speed_ovr) &&  // skip if the override changes
                    ((_sync_dev_speed < minSpeedAllowed || _sync_dev_speed > maxSpeedAllowed) && unchanged < limit)) {
                 delay_ms(_poll_ms);
